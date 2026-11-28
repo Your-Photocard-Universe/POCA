@@ -13,33 +13,36 @@ Fonctionnalités :
 
 ## 1. Configuration Firebase
 
-**Projet Firebase :** `poca-c927d`
+Projet Firebase : `poca-c927d`  
+Application Web : `poca-web`
 
-**Application Web :** `poca-web`
+### Méthode utilisée dans ce projet : CDN (compat)
 
-### Configuration Firebase
+Le fichier `index.html` actuel utilise l'API Firebase **compat** (`firebase.auth()` et `firebase.firestore()`).
+Il faut donc conserver les scripts CDN compat, et ne pas coller le code `type="module"` avec `import { ... }` dans le script actuel : ce sont deux syntaxes différentes.
 
-À intégrer dans le fichier `index.html` :
+Les scripts Firebase sont chargés dans `index.html` avant le code de l'application :
+
+```html
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+```
+
+La configuration du projet se trouve ensuite dans `index.html` :
 
 ```javascript
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-
-const firebaseConfig = {
+var firebaseConfig = {
   apiKey: "AIzaSyAQMVgpxMe1EnQa_vfV_nYuKyqc2hgYvjw",
   authDomain: "poca-c927d.firebaseapp.com",
   projectId: "poca-c927d",
   storageBucket: "poca-c927d.firebasestorage.app",
   messagingSenderId: "120274768919",
-  appId: "1:120274768919:web:fe0942fca83e0af4803852",
-  measurementId: "G-MZVNH6JJYX"
+  appId: "1:120274768919:web:fe0942fca83e0af4803852"
 };
-
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 ```
 
-Attention : ce code nécessite un script JavaScript de type module.
+Le code initialise ensuite Firebase avec `firebase.initializeApp(firebaseConfig)`, puis Authentication et Firestore.
 
 ## 2. Authentication
 
@@ -49,7 +52,7 @@ Dans Firebase :
 2. Cliquer sur Commencer.
 3. Activer Google.
 4. Activer E-mail / Mot de passe.
-5. Dans Authorized domains, ajouter le domaine GitHub Pages et le domaine personnalisé de POCA.
+5. Dans Authorized domains, ajouter le domaine GitHub Pages et le domaine personnalisé de POCA, s'il y en a un.
 
 ## 3. Cloud Firestore
 
@@ -124,7 +127,7 @@ service cloud.firestore {
 }
 ```
 
-Ces règles reprennent celles du README fourni. Elles doivent être testées et renforcées avant une mise en production publique.
+Attention : ces règles sont celles prévues pour le projet, mais elles doivent être testées et renforcées avant une mise en production publique. En particulier, les autorisations de lecture des profils et de modification des réactions doivent être vérifiées.
 
 ## 5. GitHub Pages
 
@@ -141,11 +144,9 @@ Ces règles reprennent celles du README fourni. Elles doivent être testées et 
 - [ ] Authentication Google activée.
 - [ ] Authentication E-mail activée.
 - [ ] Domaines autorisés ajoutés.
-- [ ] Cloud Firestore créé.
-- [ ] Règles Firestore publiées.
+- [ ] Cloud Firestore créé avec l'identifiant `(default)`.
+- [ ] Règles Firestore publiées et testées.
 - [ ] Configuration Firebase intégrée dans `index.html`.
 - [ ] GitHub Pages publié.
 - [ ] Connexion Google testée.
 - [ ] Création de compte par e-mail testée.
-
-**POCA — Your Photocard Universe**

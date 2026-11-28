@@ -222,7 +222,7 @@ async function ensureProfile(){var r=db.collection("users").doc(me.uid),d=await 
  var n=(pending||me.displayName||me.email.split("@")[0]).replace(/[^\w.]/g,"").toLowerCase().slice(0,20)||"fan";prof={name:n,bio:""};await r.set({name:n,bio:"",ts:Date.now()})}
 function start(){
  if(firebaseConfig.apiKey.indexOf("COLLE")==0){$("#nav").style.display="none";$("#main").innerHTML='<p class="empty">Configuration Firebase manquante.<br>Ouvre index.html et remplace firebaseConfig (voir le README).</p>';return}
- firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}auth.getRedirectResult().catch(err);
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();/* Persistence Firestore désactivée pour éviter de conserver un état hors ligne bloquant. */auth.getRedirectResult().catch(err);
  auth.onAuthStateChanged(async function(u){if(!u){me=null;prof={};cards=[];users=null;tab="home";viewUid=null;login();return}
   me=u;try{await ensureProfile();await loadAll();$("#nav").style.display="";go("home")}catch(e){console.error("Erreur de chargement POCA :",e);var detail=(e&&((e.code?e.code+" — ":"")+(e.message||"Erreur inconnue")))||"Erreur inconnue";$("#main").innerHTML='<section class="empty"><b>Chargement impossible.</b><br><br>'+String(detail).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'<br><br>Fais une capture de ce message pour identifier précisément le problème Firebase.</section>'}})}
 var dip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e});
